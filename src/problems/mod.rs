@@ -1,3 +1,5 @@
+//! Problem registry. `lc new <id> <slug>` edits the marked lines below automatically.
+
 use anyhow::Result;
 
 pub struct Problem {

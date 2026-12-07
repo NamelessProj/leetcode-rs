@@ -31,6 +31,12 @@ enum Cmd {
         /// Kebab-case slug, e.g. "three-sum"
         slug: String,
     },
+
+    /// Delete all solutions and reset the registry (dry run unless --yes)
+    Clear {
+        #[arg(long, short)]
+        yes: bool,
+    },
 }
 
 fn main() -> Result<()> {
@@ -48,6 +54,7 @@ fn main() -> Result<()> {
             println!("{}", (p.run)(&args)?);
         }
         Cmd::New { id, slug } => new_problem(id, &slug)?,
+        Cmd::Clear { yes } => clear_problems(yes)?,
     }
 
     Ok(())
@@ -127,6 +134,63 @@ mod tests {{
 
     println!("created {}", file.display());
     println!("next: cargo watch -x \"test {module}\"    (or: cargo test {module})");
+
+    Ok(())
+}
+
+fn clear_problems(yes: bool) -> Result<()> {
+    let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("src").join("problems");
+
+    let mut files: Vec<PathBuf> = fs::read_dir(&dir)?
+        .filter_map(|e| e.ok().map(|e| e.path()))
+        .filter(|p| {
+            let name = p.file_name().and_then(|n| n.to_str()).unwrap_or("");
+            name.len() > 5
+                && name.starts_with('p')
+                && name.ends_with(".rs")
+                && name[1..5].chars().all(|c| c.is_ascii_digit())
+        })
+        .collect();
+    files.sort();
+
+    if files.is_empty() {
+        println!("nothing to clear");
+        return Ok(());
+    }
+
+    for f in &files {
+        println!("{} {}", if yes { "deleting" } else { "would delete" }, f.display());
+        if yes { fs::remove_file(f)?; }
+    }
+
+    if !yes {
+        println!("\ndry run. Re-run with --yes to delete these and reset the registry.");
+        return Ok(());
+    }
+
+    const EMPTY_MOD: &str = r#"//! Problem registry. `lc new <id> <slug>` edits the marked lines below automatically.
+
+use anyhow::Result;
+
+pub struct Problem {
+    pub id: u32,
+    pub slug: &'static str,
+    pub run: fn(&[String]) -> Result<String>,
+}
+
+// @mods-end
+
+pub const PROBLEMS: &[Problem] = &[
+    // @registry-end
+];
+
+pub fn find(key: &str) -> Option<&'static Problem> {
+    PROBLEMS.iter().find(|p| p.slug == key || p.id.to_string() == key)
+}
+"#;
+
+    fs::write(dir.join("mod.rs"), EMPTY_MOD)?;
+    println!("\ncleared {} problem(s). Start with: lc new 1 two-sum", files.len());
 
     Ok(())
 }
