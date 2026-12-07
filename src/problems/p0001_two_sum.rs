@@ -1,5 +1,5 @@
 //! LeetCode 1: Two Sum
-//! Time: O(?)  Space: O(?)
+//! Time: O(n)  Space: O(n)
 
 use std::collections::HashMap;
 
