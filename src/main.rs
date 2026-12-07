@@ -34,6 +34,7 @@ enum Cmd {
 
     /// Delete all solutions and reset the registry (dry run unless --yes)
     Clear {
+        /// Confirm the deletion (without this flag, nothing is removed)
         #[arg(long, short)]
         yes: bool,
     },
