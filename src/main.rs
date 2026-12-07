@@ -1,7 +1,7 @@
 use anyhow::{Context, Result, bail};
 use clap::{Parser, Subcommand};
 use leetcode_rs::problems;
-use std::{fs, path::PathBuf};
+use std::{fs, path::PathBuf, process::{self, Command}};
 
 #[derive(Parser)]
 #[command(name = "lc", about = "My LeetCode solutions in Rust", long_about = None)]
@@ -15,6 +15,14 @@ enum Cmd {
     /// List all solved problems
     List,
 
+    /// Scafold a new problem and register it: lc new 15 three-sum
+    New {
+        id: u32,
+
+        /// Kebab-case slug, e.g. "three-sum"
+        slug: String,
+    },
+
     /// Run a problem by id or slug. Args are JSON: lc run 1 "[2,7,11,15]" 9
     Run {
         /// Problem id (e.g. 1) or slug (e.g. "two-sum")
@@ -24,12 +32,14 @@ enum Cmd {
         args: Vec<String>,
     },
 
-    /// Scafold a new problem and register it: lc new 15 three-sum
-    New {
-        id: u32,
+    /// Run a problem's tests by id or slug: lc test 1
+    Test {
+        /// Problem id (e.g. 1) or slug (e.g. two-sum)
+        problem: String,
 
-        /// Kebab-case slug, e.g. "three-sum"
-        slug: String,
+        /// Show println! output from the tests
+        #[arg(long, short)]
+        nocapture: bool,
     },
 
     /// Delete all solutions and reset the registry (dry run unless --yes)
@@ -55,6 +65,7 @@ fn main() -> Result<()> {
             println!("{}", (p.run)(&args)?);
         }
         Cmd::New { id, slug } => new_problem(id, &slug)?,
+        Cmd::Test { problem, nocapture } => test_problem(&problem, nocapture)?,
         Cmd::Clear { yes } => clear_problems(yes)?,
     }
 
@@ -192,6 +203,26 @@ pub fn find(key: &str) -> Option<&'static Problem> {
 
     fs::write(dir.join("mod.rs"), EMPTY_MOD)?;
     println!("\ncleared {} problem(s). Start with: lc new 1 two-sum", files.len());
+
+    Ok(())
+}
+
+fn test_problem(key: &str, nocapture: bool) -> Result<()> {
+    let p = problems::find(key).with_context(|| format!("no problem '{key}'. Try `lc list`"))?;
+    let filter = format!("problems::p{:04}_{}::", p.id, p.slug.replace('-', "_"));
+
+    let mut cmd = Command::new("cargo");
+    cmd.current_dir(env!("CARGO_MANIFEST_DIR")).args(["test", "--lib", &filter]);
+
+    if nocapture {
+        cmd.args(["--", "--nocapture"]);
+    }
+
+    let status = cmd.status().context("failed to launch cargo")?;
+
+    if !status.success() {
+        process::exit(status.code().unwrap_or(1));
+    }
 
     Ok(())
 }
