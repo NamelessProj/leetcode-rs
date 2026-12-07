@@ -8,9 +8,11 @@ pub struct Problem {
     pub run: fn(&[String]) -> Result<String>,
 }
 
+pub mod p0001_two_sum;
 // @mods-end
 
 pub const PROBLEMS: &[Problem] = &[
+    Problem { id: 1, slug: "two-sum", run: p0001_two_sum::run },
     // @registry-end
 ];
 
