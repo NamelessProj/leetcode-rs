@@ -3,6 +3,7 @@ pub mod list;
 pub mod new;
 pub mod run;
 pub mod test;
+pub mod delete;
 
 use anyhow::{Context, Result};
 use leetcode_rs::problems::{self, Problem};

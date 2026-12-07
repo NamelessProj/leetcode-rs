@@ -39,6 +39,16 @@ pub enum Cmd {
         nocapture: bool,
     },
 
+    /// Delete one problem by id or slug (dry run unless --yes)
+    Delete {
+        /// Problem id (e.g. 1) or slug (e.g. two-sum)
+        problem: String,
+
+        /// Confirm the deletion
+        #[arg(long, short)]
+        yes: bool,
+    },
+
     /// Delete all solutions and reset the registry (dry run unless --yes)
     Clear {
         /// Confirm the deletion (without this flag, nothing is removed)

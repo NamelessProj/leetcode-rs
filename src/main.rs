@@ -11,6 +11,7 @@ fn main() -> Result<()> {
         Cmd::New { id, slug } => commands::new::run(id, &slug),
         Cmd::Run { problem, args } => commands::run::run(&problem, &args),
         Cmd::Test { problem, nocapture } => commands::test::run(&problem, nocapture),
+        Cmd::Delete { problem, yes } => commands::delete::run(&problem, yes),
         Cmd::Clear { yes } => commands::clear::run(yes),
     }
 }
