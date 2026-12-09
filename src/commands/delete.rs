@@ -1,8 +1,6 @@
-use std::{fs, path::PathBuf};
-
+use super::{find_problem, module_name, problems_dir};
 use anyhow::{Context, Result};
-
-use crate::commands::{find_problem, module_name, problems_dir};
+use std::{fs, path::PathBuf};
 
 pub fn run(key: &str, yes: bool) -> Result<()> {
     let problem = find_problem(key)?;
