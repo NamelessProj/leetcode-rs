@@ -9,10 +9,12 @@ pub struct Problem {
 }
 
 pub mod p0001_two_sum;
+pub mod p0136_single_number;
 // @mods-end
 
 pub const PROBLEMS: &[Problem] = &[
     Problem { id: 1, slug: "two-sum", run: p0001_two_sum::run },
+    Problem { id: 136, slug: "single-number", run: p0136_single_number::run },
     // @registry-end
 ];
 

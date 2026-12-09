@@ -8,7 +8,7 @@ pub fn {{name}}(/* inputs */) /* -> Output */ {
     todo!()
 }
 
-/// CLI: lc run {id} <json args...>
+/// CLI: lc run {{id}} <json args...>
 pub fn run(args: &[String]) -> Result<String> {
     let _ = (arg::<i32>(args, 0)?,); // TODO: parse real inputs and call {{name}}
     todo!()
