@@ -59,7 +59,7 @@ lc test 217
 $ lc list
   ID  SLUG                DESCRIPTION
 -------------------------------------
-   1  two-sum             find two indices that add up to target
+   1  two-sum             Find two indices that add up to target
  136  single-number       
  217  contains-duplicate  Return true if any value appears twice
 

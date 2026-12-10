@@ -14,7 +14,7 @@ pub mod p0136_single_number;
 // @mods-end
 
 pub const PROBLEMS: &[Problem] = &[
-    Problem { id: 1, slug: "two-sum", description: None, run: p0001_two_sum::run },
+    Problem { id: 1, slug: "two-sum", description: Some("Find two indices that add up to target"), run: p0001_two_sum::run },
     Problem { id: 136, slug: "single-number", description: None, run: p0136_single_number::run },
     // @registry-end
 ];

@@ -1,4 +1,5 @@
 //! LeetCode 1: Two Sum
+//! Find two indices that add up to target
 //! Time: O(n)  Space: O(n)
 
 use std::collections::HashMap;
