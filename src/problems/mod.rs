@@ -16,7 +16,7 @@ pub mod p0268_missing_number;
 
 pub const PROBLEMS: &[Problem] = &[
     Problem { id: 1, slug: "two-sum", description: Some("Find two indices that add up to target"), run: p0001_two_sum::run },
-    Problem { id: 136, slug: "single-number", description: None, run: p0136_single_number::run },
+    Problem { id: 136, slug: "single-number", description: Some("A list of numbers, return the one who doesn't have a twin"), run: p0136_single_number::run },
     Problem { id: 268, slug: "missing-number", description: Some("You get n different numbers from 0 to n, find the one missing"), run: p0268_missing_number::run },
     // @registry-end
 ];

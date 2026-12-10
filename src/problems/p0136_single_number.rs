@@ -1,4 +1,5 @@
 //! LeetCode 136: Single Number
+//! A list of numbers, return the one who doesn't have a twin
 //! Time: O(n)  Space: O(1)
 
 use crate::util::arg;
