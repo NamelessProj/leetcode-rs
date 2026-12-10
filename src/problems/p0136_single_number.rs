@@ -26,4 +26,14 @@ mod tests {
     fn example_1() {
         assert_eq!(single_number(vec![4, 1, 2, 1, 2]), 4);
     }
+
+    #[test]
+    fn example_2() {
+        assert_eq!(single_number(vec![6, 4, 6]), 4);
+    }
+
+    #[test]
+    fn example_3() {
+        assert_eq!(single_number(vec![4, 1, 2, 5, 1, 2, 4, 5, 8]), 8);
+    }
 }
