@@ -11,11 +11,13 @@ pub struct Problem {
 
 pub mod p0001_two_sum;
 pub mod p0136_single_number;
+pub mod p0268_missing_number;
 // @mods-end
 
 pub const PROBLEMS: &[Problem] = &[
     Problem { id: 1, slug: "two-sum", description: Some("Find two indices that add up to target"), run: p0001_two_sum::run },
     Problem { id: 136, slug: "single-number", description: None, run: p0136_single_number::run },
+    Problem { id: 268, slug: "missing-number", description: Some("You get n different numbers from 0 to n, find the one missing"), run: p0268_missing_number::run },
     // @registry-end
 ];
 
