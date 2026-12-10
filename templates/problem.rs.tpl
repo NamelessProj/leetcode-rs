@@ -1,4 +1,4 @@
-//! LeetCode {{id}}: {{title}}
+//! LeetCode {{id}}: {{title}}{{description}}
 //! Time: O(?)  Space: O(?)
 
 use crate::util::arg;

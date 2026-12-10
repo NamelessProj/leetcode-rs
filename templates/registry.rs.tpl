@@ -5,6 +5,7 @@ use anyhow::Result;
 pub struct Problem {
     pub id: u32,
     pub slug: &'static str,
+    pub description: Option<&'static str>,
     pub run: fn(&[String]) -> Result<String>,
 }
 

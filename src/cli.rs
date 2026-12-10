@@ -12,12 +12,16 @@ pub enum Cmd {
     /// List all solved problems
     List,
 
-    /// Scafold a new problem and register it: lc new 15 three-sum
+    /// Scaffold a new problem and register it: lc new 15 three-sum
     New {
         id: u32,
 
         /// Kebab-case slug, e.g. "three-sum"
         slug: String,
+
+        /// An optional short description of the problem
+        #[arg(long, short)]
+        description: Option<String>,
     },
 
     /// Run a problem by id or slug. Args are JSON: lc run 1 "[2,7,11,15]" 9

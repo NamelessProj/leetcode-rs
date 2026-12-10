@@ -1,6 +1,6 @@
-use super::problems_dir;
+use super::{ID_DIGITS, problems_dir};
 use anyhow::Result;
-use std::{fs, path::PathBuf};
+use std::{fs, path::{Path, PathBuf}};
 
 const EMPTY_REGISTRY: &str = include_str!("../../templates/registry.rs.tpl");
 
@@ -32,7 +32,7 @@ pub fn run(yes: bool) -> Result<()> {
     Ok(())
 }
 
-fn problem_files(dir: &PathBuf) -> Result<Vec<PathBuf>> {
+fn problem_files(dir: &Path) -> Result<Vec<PathBuf>> {
     let mut files: Vec<PathBuf> = fs::read_dir(dir)?
         .filter_map(|entry| entry.ok().map(|e| e.path()))
         .filter(|path| is_problem_file(path))
@@ -43,10 +43,10 @@ fn problem_files(dir: &PathBuf) -> Result<Vec<PathBuf>> {
 }
 
 /// Matches "p0001_two_sum.rs", but not "mod.rs"
-fn is_problem_file(path: &PathBuf) -> bool {
+fn is_problem_file(path: &Path) -> bool {
     let name = path.file_name().and_then(|n| n.to_str()).unwrap_or("");
 
     name.starts_with('p')
         && name.ends_with(".rs")
-        && name.get(1..5).is_some_and(|id| id.chars().all(|c| c.is_ascii_digit()))
+        && name.get(1..=ID_DIGITS).is_some_and(|id| id.chars().all(|c| c.is_ascii_digit()))
 }

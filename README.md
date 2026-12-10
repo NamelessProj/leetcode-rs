@@ -22,8 +22,8 @@ Solutions are compiled into the binary, so `cargo run --` is the easiest way to 
 
 | Command | What it does |
 | --- | --- |
-| `lc list` | Lists every problem in the repo |
-| `lc new <id> <slug>` | Creates a solution file and registers it |
+| `lc list` | Lists every problem in the repo, with its description |
+| `lc new <id> <slug> [-d <text>]` | Creates a solution file and registers it, with an optional description |
 | `lc run <id or slug> <args...>` | Runs a solution with your own input |
 | `lc test <id or slug>` | Runs tests for one problem (`-n` shows `println!` output) |
 | `lc delete <id or slug>` | Removes one problem |
@@ -39,6 +39,11 @@ Start with the problem's number and the kebab-case name:
 lc new 217 contains-duplicate
 ```
 
+Add `-d` (or `--description`) to keep a short note about the problem. It goes into the file's header and shows up in `lc list`:
+```bash
+lc new 217 contains-duplicate -d "Return true if any value appears twice"
+```
+
 This creates `src/problems/p0217_contains_duplicate.rs` with a function stub, a `run` function for the CLI and a test module. Fill in the solution, parse your inputs in `run`, add the examples from LeetCode as tests, then:
 ```bash
 lc test 217
@@ -46,6 +51,25 @@ lc test 217
 
 > [!IMPORTANT]
 > The name has to start with a letter, because it becomes a Rust function name. For something like `3sum`, use `three-sum`.
+
+
+## Listing problems
+
+```
+$ lc list
+  ID  SLUG                DESCRIPTION
+-------------------------------------
+   1  two-sum             find two indices that add up to target
+ 136  single-number       
+ 217  contains-duplicate  Return true if any value appears twice
+
+3 problem(s)
+```
+
+Only the first line of a description is shown, cut to 60 characters.
+
+> [!TIP]
+> A description can span several lines. In bash or zsh, use `-d $'first line\nsecond line'`; in PowerShell, use ``-d "first line`nsecond line"``.
 
 
 ## Trying your own input
