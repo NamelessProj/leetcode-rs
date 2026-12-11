@@ -1,1 +1,1 @@
-templates/*.tpl linguist-detectable=false
+templates/*.tpl linguist-language=Rust
